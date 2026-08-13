@@ -1,6 +1,6 @@
 # 招采履约评价表 - Bitable API Server
 
-为 evaluation-plan-c 项目提供后端 API，运行在 Railway。
+为 evaluation-plan-c 项目提供后端 API，部署在 Render（永久免费）。
 
 ## 端点
 
@@ -18,12 +18,15 @@
 
 ## 环境变量
 
-Railway 部署时需设置：
-- `PORT` (Railway 自动提供)
-- 可选：`LARK_APP_ID`、`LARK_APP_SECRET`（作为默认凭证，请求头不传时用）
+Render 部署时需设置（不设置也能跑，凭证走请求头）：
+- `LARK_APP_ID` - 飞书自建应用 App ID
+- `LARK_APP_SECRET` - 飞书自建应用 App Secret
 
-## 部署
+## 部署到 Render
 
-Railway 用 Nixpacks 自动检测 Node.js 项目：
-1. `npm install`
-2. `npm start` → `node server/index.js`
+1. https://render.com 用 GitHub 登录
+2. New + → Blueprint
+3. 选 `roan047/evaluation-plan-server` 仓库
+4. Render 自动读 `render.yaml` 配置
+5. 在 Environment 添加 `LARK_APP_ID` 和 `LARK_APP_SECRET`
+6. 部署完成拿到 `.onrender.com` 域名
